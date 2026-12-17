@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example.demo</groupId>
+  <artifactId>hello-app</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>Hello App</name>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Upstream version from Maven Central. settings/redhat.xml overrides this. -->
+    <commons-lang3.version>3.22.0</commons-lang3.version>
+  </properties>
+
+  <!-- Maven Central is always there implicitly (id "central").
+       Here we add our own file-based repo that hello-lib was deployed to. -->
+  <repositories>
+    <repository>
+      <id>demo-file-repo</id>
+      <url>file://${project.basedir}/../file-repo</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>${commons-lang3.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.example.demo</groupId>
+      <artifactId>hello-lib</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.1</version>
+        <configuration>
+          <mainClass>com.example.hello.App</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

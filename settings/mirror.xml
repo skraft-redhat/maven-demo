@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Routes every *remote* repository through a local Reposilite proxy (see repo-manager.sh).
+     external:* matches all repositories except localhost and file:// ones, so our
+     demo-file-repo is still read directly while Maven Central goes via the mirror.
+     A mirror that needs a login gets a <servers> entry with the same <id>. -->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+  <mirrors>
+    <mirror>
+      <id>local-mirror</id>
+      <name>Local Reposilite proxying Maven Central and Red Hat GA</name>
+      <url>http://localhost:8080/releases</url>
+      <mirrorOf>external:*</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>

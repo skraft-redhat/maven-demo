@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example.demo</groupId>
+  <artifactId>hello-lib</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>Hello Lib (our own library, published to a file-based repo)</name>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!-- Where "mvn deploy" publishes this library: a plain directory acting as a Maven repository. -->
+  <distributionManagement>
+    <repository>
+      <id>demo-file-repo</id>
+      <url>file://${project.basedir}/../file-repo</url>
+    </repository>
+  </distributionManagement>
+</project>
